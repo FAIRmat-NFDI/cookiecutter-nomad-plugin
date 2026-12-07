@@ -19,8 +19,11 @@ configuration = config.get_plugin_entry_point(
 
 
 class NewNormalizer(Normalizer):
+    domain = None
+
     def normalize(self, archive: 'EntryArchive', logger: 'BoundLogger') -> None:
         super().normalize(archive, logger)
         logger.info('NewNormalizer.normalize', parameter=configuration.parameter)
-        if archive.results and archive.results.material:
-            archive.results.material.elements = ['C', 'O']
+        # TODO: Add your normalization logic here. Keep in mind that this runs for
+        # every entry, so only modify archives your normalizer is responsible for and
+        # avoid overwriting values that were set by parsers or other normalizers.
