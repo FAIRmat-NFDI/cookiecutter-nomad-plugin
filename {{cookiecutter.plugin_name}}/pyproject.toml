@@ -148,6 +148,9 @@ line-ending = "auto"
 
 [tool.setuptools]
 package-dir = { "" = "src" }
+# So MANIFEST.in's `graft src/{{cookiecutter.module_name}}/example_uploads`
+# also lands in built wheels, not just sdists.
+include-package-data = true
 
 [tool.setuptools.packages.find]
 where = ["src"]
