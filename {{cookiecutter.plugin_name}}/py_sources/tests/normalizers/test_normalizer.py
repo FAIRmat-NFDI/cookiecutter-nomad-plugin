@@ -1,12 +1,17 @@
-from nomad.client import normalize_all
 from nomad.datamodel import EntryArchive, EntryMetadata
-from nomad.datamodel.metainfo.workflow import Workflow
+from nomad.normalizing import Normalizer
+from nomad.utils import get_logger
+
+from {{cookiecutter.module_name}}.normalizers import normalizer_entry_point
+from {{cookiecutter.module_name}}.normalizers.normalizer import NewNormalizer
+
+
+def test_entry_point_loads_normalizer():
+    assert isinstance(normalizer_entry_point.load(), Normalizer)
 
 
 def test_normalizer():
-    entry_archive = EntryArchive(
-        metadata=EntryMetadata(), workflow2=Workflow(name='test')
-    )
-    normalize_all(entry_archive)
+    archive = EntryArchive(metadata=EntryMetadata())
+    NewNormalizer().normalize(archive, get_logger(__name__))
 
-    assert entry_archive.workflow2.name == 'test'
+    # TODO: Add assertions for what your normalizer adds to or changes in the archive.
